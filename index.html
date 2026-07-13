@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Account App Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" class="container" aria-live="polite">
+    <!-- Landing -->
+    <section id="screen-landing" class="screen active">
+      <header class="center">
+        <div class="logo" aria-hidden="true">⚪</div>
+        <h1>Welcome</h1>
+        <p class="muted">Create an account in 2 minutes. Keep your profile private.</p>
+      </header>
+      <div class="stack">
+        <button id="btn-signup-phone" class="btn primary">Sign up with phone</button>
+        <button id="btn-login" class="btn ghost">Log in</button>
+      </div>
+      <footer class="muted small center">Privacy • Terms</footer>
+    </section>
+
+    <!-- Phone entry (signup & login reuse) -->
+    <section id="screen-phone" class="screen">
+      <header>
+        <button class="icon back" data-action="back">←</button>
+        <h2 id="phone-title">Sign up</h2>
+      </header>
+      <form id="form-phone" class="card" onsubmit="return false;">
+        <label for="phone-input">Phone number</label>
+        <div class="row">
+          <select id="country-select" aria-label="Country code">
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+91">🇮🇳 +91</option>
+          </select>
+          <input id="phone-input" inputmode="tel" placeholder="+1 555 555 0123" />
+        </div>
+        <div id="phone-help" class="helper">We’ll send a 6-digit code to this number.</div>
+        <div class="stack">
+          <button id="btn-send-code" class="btn primary" disabled>Send code</button>
+          <button id="btn-use-email" class="btn ghost small">Use email instead</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- OTP verification -->
+    <section id="screen-otp" class="screen">
+      <header>
+        <button class="icon back" data-action="back">←</button>
+        <h2>Verify your phone</h2>
+      </header>
+      <div class="card">
+        <p id="otp-subtext" class="muted">Enter the 6-digit code sent to your phone.</p>
+        <div id="otp-inputs" class="otp-row" aria-label="OTP input">
+          <input class="otp" maxlength="1" inputmode="numeric" />
+          <input class="otp" maxlength="1" inputmode="numeric" />
+          <input class="otp" maxlength="1" inputmode="numeric" />
+          <input class="otp" maxlength="1" inputmode="numeric" />
+          <input class="otp" maxlength="1" inputmode="numeric" />
+          <input class="otp" maxlength="1" inputmode="numeric" />
+        </div>
+        <div class="row small">
+          <div id="resend-info" class="muted">Resend in <span id="resend-timer">30</span>s</div>
+          <button id="btn-resend" class="btn ghost small" disabled>Resend code</button>
+        </div>
+        <div class="stack">
+          <button id="btn-verify" class="btn primary" disabled>Verify</button>
+          <button id="btn-change-phone" class="btn ghost small">Change phone</button>
+        </div>
+      </div>
+      <div id="otp-banner" class="notice" aria-hidden="true"></div>
+    </section>
+
+    <!-- Profile form -->
+    <section id="screen-profile-create" class="screen">
+      <header>
+        <button class="icon back" data-action="back">←</button>
+        <h2>Create your profile</h2>
+      </header>
+      <form id="form-profile" class="card" onsubmit="return false;">
+        <label for="name">Full name</label>
+        <input id="name" placeholder="Jane Doe" required maxlength="50" />
+
+        <label for="age">Age</label>
+        <input id="age" type="number" min="13" max="120" placeholder="18" required />
+
+        <label for="class">Class</label>
+        <select id="class">
+          <option value="">Select class</option>
+          <option>Year 1</option>
+          <option>Year 2</option>
+          <option>Year 3</option>
+          <option>Year 4</option>
+        </select>
+
+        <label for="position">Position</label>
+        <select id="position">
+          <option value="">Select</option>
+          <option>Student</option>
+          <option>Teacher</option>
+          <option>Staff</option>
+          <option>Other</option>
+        </select>
+
+        <label for="email">Email (optional)</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+
+        <div class="stack">
+          <button id="btn-create-account" class="btn primary">Create account</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Login (OTP mode simplified) -->
+    <section id="screen-login" class="screen">
+      <header>
+        <button class="icon back" data-action="back">←</button>
+        <h2>Log in</h2>
+      </header>
+      <div class="card">
+        <p class="muted">Log in using your phone (OTP).</p>
+        <div class="row">
+          <select id="login-country">
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+91">🇮🇳 +91</option>
+          </select>
+          <input id="login-phone" placeholder="+1 555 555 0123" inputmode="tel" />
+        </div>
+        <div class="stack">
+          <button id="btn-login-send" class="btn primary">Send code</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home -->
+    <section id="screen-home" class="screen">
+      <header class="space-between">
+        <div>
+          <h2 id="home-greeting">Hi, User</h2>
+          <p id="home-sub" class="muted small">Your dashboard</p>
+        </div>
+        <img id="home-avatar" alt="avatar" class="avatar" src="" />
+      </header>
+      <div class="card">
+        <p>Welcome to the prototype. You can view and edit your profile or log out.</p>
+        <div class="stack">
+          <button id="btn-edit-profile" class="btn">Edit profile</button>
+          <button id="btn-logout" class="btn ghost danger">Log out</button>
+          <button id="btn-reset-demo" class="btn ghost small">Reset demo data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile view/edit (modal-like) -->
+    <section id="screen-profile" class="screen">
+      <header>
+        <button class="icon back" data-action="back">←</button>
+        <h2>Your profile</h2>
+      </header>
+      <div class="card">
+        <div class="profile-row"><strong>Name</strong><span id="p-name"></span></div>
+        <div class="profile-row"><strong>Phone</strong><span id="p-phone"></span></div>
+        <div class="profile-row"><strong>Email</strong><span id="p-email"></span></div>
+        <div class="profile-row"><strong>Age</strong><span id="p-age"></span></div>
+        <div class="profile-row"><strong>Class</strong><span id="p-class"></span></div>
+        <div class="profile-row"><strong>Position</strong><span id="p-position"></span></div>
+        <div class="stack">
+          <button id="btn-profile-edit" class="btn">Edit</button>
+          <button id="btn-profile-logout" class="btn ghost danger">Log out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple global error area -->
+    <div id="global-error" class="global-error" aria-hidden="true"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
